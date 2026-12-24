@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad Nayeli 🎄✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#040d08;color:#fff;font-family:Montserrat,sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;filter:blur(55px);
+background:linear-gradient(115deg,transparent 20%,#00ffa3 38%,#00cfff 50%,#ff4d8d 62%,transparent 80%);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translateX(-6%) rotate(-2deg)}to{transform:translateX(6%) rotate(3deg)}}
+section{min-height:100vh;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;overflow:hidden}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe1a0;text-shadow:0 0 12px #ffb300,0 0 42px rgba(255,77,141,.75)}
+h1{font-size:clamp(66px,16vw,125px);line-height:.95}h2{font-size:clamp(52px,12vw,88px);margin-bottom:16px}
+p{max-width:680px;line-height:1.85;font-weight:300}
+.small{letter-spacing:6px;font-size:11px;color:#ffb6c9}
+.btn{margin-top:34px;padding:16px 40px;border-radius:50px;border:1px solid #ffe1a0;color:#fff;letter-spacing:3px;font-size:13px;cursor:pointer;
+background:linear-gradient(135deg,#8f0022,#ff416c,#ff8a00);background-size:200%;box-shadow:0 0 35px rgba(255,65,108,.65);transition:.35s}
+.btn:hover{transform:translateY(-3px) scale(1.05);background-position:100%}
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:120;width:56px;height:56px;border-radius:50%;border:1px solid gold;background:rgba(0,0,0,.55);color:#fff;font-size:23px;cursor:pointer}
+.santa{position:absolute;top:55px;left:-180px;font-size:52px;animation:santa 16s linear infinite;filter:drop-shadow(0 0 14px gold)}
+@keyframes santa{to{transform:translateX(calc(100vw + 360px)) translateY(45px)}}
+.lights{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:space-around}
+.lights i{width:13px;height:13px;border-radius:50%;animation:blink .55s infinite alternate}
+@keyframes blink{from{opacity:.2;transform:scale(.65)}to{opacity:1;transform:scale(1.4)}}
+.gift{font-size:110px;cursor:pointer;animation:gift 1.35s infinite;filter:drop-shadow(0 0 32px gold)}
+@keyframes gift{50%{transform:translateY(-20px) rotate(4deg) scale(1.06)}}
+.count{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.count div{background:rgba(255,255,255,.09);border:1px solid rgba(255,225,160,.55);border-radius:16px;padding:14px 18px;min-width:78px;backdrop-filter:blur(8px)}
+.count b{font-size:29px;display:block;color:#ffe1a0}.count span{font-size:10px;letter-spacing:2px}
+.heroImg{width:min(88vw,430px);aspect-ratio:4/5;object-fit:cover;margin:30px 0;border-radius:220px 220px 24px 24px;border:3px solid #ffe1a0;box-shadow:0 0 60px rgba(255,105,160,.65);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px)}}
+.advent{display:grid;grid-template-columns:repeat(3,minmax(95px,150px));gap:18px;margin-top:34px}
+.door{aspect-ratio:1;border-radius:18px;border:2px solid gold;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.door span{font-size:11px;letter-spacing:2px;margin-top:6px}
+.door.open{background:#fff8e7;color:#b3002d;transform:rotateY(360deg) scale(1.05);font-size:17px;padding:12px;line-height:1.45}
+.carouselWrap{width:100%;height:390px;perspective:1200px;margin-top:25px}
+.carousel{width:210px;height:280px;margin:auto;position:relative;transform-style:preserve-3d;animation:spin3d 26s linear infinite}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:3px solid #ffe1a0;cursor:pointer;transform:rotateY(calc(var(--i)*36deg)) translateZ(360px)}
+@keyframes spin3d{to{transform:rotateY(-360deg)}}
+@media(max-width:600px){.carousel{width:155px;height:215px}.carousel img{transform:rotateY(calc(var(--i)*36deg)) translateZ(255px)}.carouselWrap{height:320px}}
+.tree{position:relative;width:min(94vw,560px);height:660px}
+.layer{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(circle at 50% 20%,#2fae62,#0a3d24 72%)}
+.l1{top:42px;width:225px;height:205px}.l2{top:168px;width:345px;height:250px}.l3{top:320px;width:475px;height:290px}
+.trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:58px;height:72px;background:#6b3a1f;border-radius:9px}
+.star{position:absolute;top:-34px;left:50%;font-size:64px;z-index:7;transform:translateX(-50%);filter:drop-shadow(0 0 22px gold);animation:star 2.2s infinite}
+@keyframes star{50%{transform:translateX(-50%) scale(1.22) rotate(14deg)}}
+.orn{position:absolute;width:78px;height:78px;object-fit:cover;border-radius:50%;border:3px solid gold;z-index:8;cursor:pointer;box-shadow:0 0 22px gold;transition:.3s}
+.orn:hover{transform:scale(1.22)}
+.tlight{position:absolute;width:10px;height:10px;border-radius:50%;z-index:6;animation:blink .6s infinite alternate}
+.garland{position:absolute;left:8%;width:84%;height:70px;border-bottom:4px dotted #ffd700;border-radius:50%;z-index:5}
+.scratchWrap{position:relative;width:min(92vw,460px);height:300px;margin-top:32px;border-radius:22px;overflow:hidden;border:3px solid gold;box-shadow:0 0 40px rgba(255,215,0,.5)}
+.scratchPrize{position:absolute;inset:0}
+.scratchPrize img{width:100%;height:100%;object-fit:cover}
+.scratchPrize div{position:absolute;bottom:0;width:100%;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Great Vibes',cursive;font-size:38px;color:#ffe1a0}
+#scratch{position:absolute;inset:0;touch-action:none;cursor:pointer}
+.candle{font-size:150px;filter:drop-shadow(0 0 38px orange);transition:.4s}
+.candle.out{filter:grayscale(1);opacity:.55;transform:scale(.94)}
+#wishMsg{font-family:'Playfair Display',serif;font-style:italic;font-size:25px;color:#ffd6e7;min-height:70px;margin-top:16px}
+#constel{width:min(94vw,760px);height:330px;margin-top:24px}
+.gifts3{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.gift3{font-size:96px;cursor:pointer;transition:.3s;filter:drop-shadow(0 0 20px gold)}
+.gift3:hover{transform:translateY(-12px) scale(1.1)}
+#giftMsg{font-size:22px;color:#ffe1a0;min-height:64px;margin-top:20px;font-family:'Playfair Display',serif;font-style:italic}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:24px;width:min(1020px,95vw);margin-top:36px}
+.polaroid{background:#fff;color:#5b2333;padding:10px 10px 40px;border-radius:7px;transform:rotate(var(--r));cursor:pointer;transition:.35s}
+.polaroid:hover{transform:rotate(0) translateY(-10px) scale(1.07)}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid span{font-family:'Great Vibes',cursive;font-size:27px;display:block;margin-top:7px}
+.envelope{font-size:125px;cursor:pointer;animation:float 3s infinite;filter:drop-shadow(0 0 28px #ff8fab)}
+.letter{display:none;max-width:700px;background:linear-gradient(#fffaf0,#ffeef4);color:#5b2333;padding:44px 32px;border-radius:20px;margin-top:28px;text-align:left}
+.letter h3{font-family:'Great Vibes',cursive;font-size:52px;color:#b3002d;text-align:center}
+#typed{white-space:pre-line;line-height:1.9;min-height:230px}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column}
+#viewer img{max-width:93vw;max-height:83vh;border-radius:17px;border:3px solid gold}
+.particle{position:fixed;z-index:150;pointer-events:none;animation:fly 2s forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(380deg) scale(0);opacity:0}}
+.trail{position:fixed;z-index:140;pointer-events:none;color:#ffe1a0;animation:trail .9s forwards}
+@keyframes trail{to{transform:translateY(-42px) scale(0);opacity:0}}
+.final{background:radial-gradient(circle at 50% 35%,#8f1230,#10030a 72%)}
+</style>
+</head>
+<body>
+<div class="aurora"></div><canvas id="fx"></canvas>
+<audio id="music" src="navidad1.mp3" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<section id="intro">
+<div class="lights" id="lights"></div><div class="santa">🦌🦌🛷🎅🏻</div>
+<div class="small">UNA NAVIDAD MÁGICA PARA</div><h1>Nayeli</h1>
+<div class="gift" onclick="enter(event)">🎁</div>
+<p>Toca el regalo... música, nieve, sorpresas escondidas y todo para ti.</p>
+<div class="count" id="count"></div>
+<button class="btn" onclick="enter(event)">ABRIR LA MAGIA ✦</button>
+</section>
+
+<section id="hero">
+<div class="small">FELIZ NAVIDAD</div><h2>Mi Nayeli hermosa</h2>
+<img class="heroImg" src="imagen1.jpg" onclick="view(this.src)">
+<p>Eres como las lucecitas de Navidad: llegas y todo se ve más bonito.</p>
+<button class="btn" onclick="burstCenter();go('adventSec')">ABRIR CAJITAS 🎁</button>
+</section>
+
+<section id="adventSec">
+<h2>Calendario para ti</h2><p>Toca cada cajita, Nayeli. Todas esconden algo.</p>
+<div class="advent" id="advent"></div>
+<button class="btn" onclick="go('carouselSec')">SEGUIR ✨</button>
+</section>
+
+<section id="carouselSec">
+<h2>Tus fotitos girando</h2>
+<div class="carouselWrap"><div class="carousel" id="carousel"></div></div>
+<button class="btn" onclick="go('treeSec')">TU ÁRBOL 🎄</button>
+</section>
+
+<section id="treeSec">
+<h2>Tu arbolito mágico</h2><p>Toca las esferas con tus fotos.</p>
+<div class="tree" id="tree">
+<div class="star">⭐</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+<div class="garland" style="top:145px"></div><div class="garland" style="top:285px"></div><div class="garland" style="top:445px"></div><div class="trunk"></div>
+<img class="orn" src="imagen2.jpg" style="top:130px;left:43%" onclick="view(this.src)">
+<img class="orn" src="imagen3.jpg" style="top:258px;left:23%" onclick="view(this.src)">
+<img class="orn" src="imagen4.jpg" style="top:268px;right:19%" onclick="view(this.src)">
+<img class="orn" src="imagen5.jpg" style="top:425px;left:14%" onclick="view(this.src)">
+<img class="orn" src="imagen6.jpg" style="top:448px;left:43%" onclick="view(this.src)">
+<img class="orn" src="imagen7.jpg" style="top:425px;right:11%" onclick="view(this.src)">
+</div>
+<button class="btn" onclick="fireworks();go('scratchSec')">RASPA TU SORPRESA 🪙</button>
+</section>
+
+<section id="scratchSec">
+<h2>Raspa aquí, Nayeli</h2><p>Pasa tu dedo encima del dorado hasta descubrir la foto.</p>
+<div class="scratchWrap">
+<div class="scratchPrize"><img src="imagen10.jpg"><div>Mi premio eres tú ♥</div></div>
+<canvas id="scratch"></canvas>
+</div>
+<button class="btn" onclick="go('candleSec')">PEDIR UN DESEO 🕯️</button>
+</section>
+
+<section id="candleSec">
+<h2>Pide un deseo</h2><p>Cierra tus ojitos, pide algo bonito y mantén presionado el botón para soplar la velita.</p>
+<div class="candle" id="candle">🕯️</div>
+<div id="wishMsg"></div>
+<button class="btn" id="blowBtn">MANTÉN PARA SOPLAR 💨</button>
+<button class="btn" onclick="go('constelSec')">VER TU NOMBRE EN EL CIELO ⭐</button>
+</section>
+
+<section id="constelSec" style="background:radial-gradient(circle,#101a3a,#02040d 75%)">
+<h2>Tu constelación</h2><p>Hasta las estrellas quisieron escribir tu nombre.</p>
+<canvas id="constel"></canvas>
+<button class="btn" onclick="drawConstel();fireworks()">ENCENDER ESTRELLAS ✨</button>
+<button class="btn" onclick="go('giftSec')">ELEGIR UN REGALO 🎁</button>
+</section>
+
+<section id="giftSec">
+<h2>Elige uno, Nayeli</h2><p>Solo uno tiene el premio grande... o tal vez todos.</p>
+<div class="gifts3">
+<span class="gift3" onclick="chooseGift(0,event)">🎁</span>
+<span class="gift3" onclick="chooseGift(1,event)">🎁</span>
+<span class="gift3" onclick="chooseGift(2,event)">🎁</span>
+</div><div id="giftMsg"></div>
+<button class="btn" onclick="go('gallerySec')">RECUERDITOS 📸</button>
+</section>
+
+<section id="gallerySec">
+<h2>Recuerditos</h2>
+<div class="gallery">
+<div class="polaroid" style="--r:-4deg" onclick="view('imagen8.jpg')"><img src="imagen8.jpg"><span>tu sonrisa</span></div>
+<div class="polaroid" style="--r:3deg" onclick="view('imagen9.jpg')"><img src="imagen9.jpg"><span>mi favorita</span></div>
+<div class="polaroid" style="--r:-2deg" onclick="view('imagen10.jpg')"><img src="imagen10.jpg"><span>contigo</span></div>
+<div class="polaroid" style="--r:4deg" onclick="view('imagen1.jpg')"><img src="imagen1.jpg"><span>Nayeli ♥</span></div>
+</div>
+<button class="btn" onclick="heartRain();go('letterSec')">TU CARTA 💌</button>
+</section>
+
+<section id="letterSec">
+<h2>Una carta para ti</h2><p>Toca el sobre, se escribe solita.</p>
+<div class="envelope" onclick="openLetter(event)">💌</div>
+<div class="letter" id="letter"><h3>Feliz Navidad, Nayeli</h3><div id="typed"></div></div>
+<button class="btn" onclick="go('finalSec')">ÚLTIMA SORPRESA 🎆</button>
+</section>
+
+<section class="final" id="finalSec">
+<div style="font-size:84px">🎅🏻🎄✨</div>
+<h2>Feliz Navidad<br>Nayeli</h2>
+<p>Que nunca te falte amor, salud, risas... y detallitos así.</p>
+<button class="btn" onclick="fireworks();heartRain()">EXPLOTAR TODO 🎆♥</button>
+</section>
+
+<div id="viewer" onclick="this.style.display='none'"><img id="viewImg"><p style="margin-top:14px;letter-spacing:3px;font-size:11px">TOCA PARA CERRAR</p></div>
+
+<script>
+const $=id=>document.getElementById(id);let playing=false;
+function enter(e){if(!playing){music.play().catch(()=>{});playing=true;musicBtn.textContent='⏸️'}burst(e.clientX,e.clientY);fireworks();go('hero')}
+function toggleMusic(){playing?music.pause():music.play();playing=!playing;musicBtn.textContent=playing?'⏸️':'🎵'}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function view(src){viewImg.src=src;viewer.style.display='flex'}
+
+// Cuenta regresiva para Navidad
+function countdown(){const now=new Date();
+const y=now.getFullYear(),start=new Date(y,11,25),end=new Date(y,11,26);
+if(now>=start&&now<end){count.innerHTML='<div style="min-width:270px"><b>🎄 ¡YA ES NAVIDAD! 🎄</b><span>NAYELI</span></div>';return}
+let target=now>=end?new Date(y+1,11,25):start,d=target-now,pad=n=>String(n).padStart(2,'0');
+count.innerHTML=[[Math.floor(d/864e5),'DÍAS'],[pad(Math.floor(d/36e5)%24),'HORAS'],[pad(Math.floor(d/6e4)%60),'MIN'],[pad(Math.floor(d/1e3)%60),'SEG']]
+.map(v=>`<div><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}
+countdown();setInterval(countdown,1000);
+
+// Adviento
+const msgs=['💖 Eres hermosa','⭐ Brillas mucho','🎄 Feliz Navidad','♥ Te quiero','✨ Eres especial','🎁 Premio: un abrazo mío'];
+msgs.forEach((m,i)=>{let d=document.createElement('div');d.className='door';d.innerHTML=`🎁<span>CAJA ${i+1}</span>`;
+d.onclick=e=>{d.classList.add('open');d.textContent=m;burst(e.clientX,e.clientY)};advent.appendChild(d)});
+// Carrusel y luces
+for(let i=1;i<=10;i++){let im=document.createElement('img');im.src=`imagen${i}.jpg`;im.style.setProperty('--i',i-1);im.onclick=()=>view(im.src);carousel.appendChild(im)}
+const cols=['#ff416c','#ffd700','#00e5ff','#7cfc00','#ff8fab','#b388ff'];
+for(let i=0;i<28;i++){let l=document.createElement('i');l.style.background=cols[i%6];l.style.boxShadow=`0 0 16px ${cols[i%6]}`;l.style.animationDelay=Math.random()+'s';lights.appendChild(l)}
+for(let i=0;i<95;i++){let l=document.createElement('div');l.className='tlight';let y=75+Math.random()*500;
+l.style.top=y+'px';l.style.left=(50+(Math.random()-.5)*(y/13))+'%';l.style.background=cols[i%6];l.style.boxShadow=`0 0 15px ${cols[i%6]}`;tree.appendChild(l)}
+// Raspa
+const sc=$('scratch'),sx=sc.getContext('2d');
+function initScratch(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;
+let g=sx.createLinearGradient(0,0,sc.width,sc.height);g.addColorStop(0,'#b8860b');g.addColorStop(.5,'#ffe27a');g.addColorStop(1,'#b8860b');
+sx.fillStyle=g;sx.fillRect(0,0,sc.width,sc.height);sx.fillStyle='#7a4b00';sx.font='bold 26px Montserrat';sx.textAlign='center';
+sx.fillText('✨ RASPA AQUÍ ✨',sc.width/2,sc.height/2)}
+setTimeout(initScratch,300);
+let scratching=false;
+sc.onpointerdown=e=>{scratching=true;scratchMove(e)};addEventListener('pointerup',()=>scratching=false);
+sc.onpointermove=e=>scratchMove(e);
+function scratchMove(e){if(!scratching)return;let r=sc.getBoundingClientRect();
+sx.globalCompositeOperation='destination-out';sx.beginPath();sx.arc(e.clientX-r.left,e.clientY-r.top,42,0,7);sx.fill()}
+// Velita
+let blowTimer;
+blowBtn.onpointerdown=()=>{candle.style.transform='rotate(-7deg) scale(.96)';
+blowTimer=setTimeout(()=>{candle.classList.add('out');wishMsg.textContent='✨ Tu deseo ya voló a las estrellas, Nayeli. Se te va a cumplir.';fireworks()},1100)};
+blowBtn.onpointerup=()=>{clearTimeout(blowTimer);candle.style.transform=''};
+// Constelación NAYELI
+function drawConstel(){const cv=$('constel'),ctx=cv.getContext('2d');cv.width=cv.offsetWidth;cv.height=330;
+ctx.clearRect(0,0,cv.width,cv.height);
+ctx.font='900 92px Montserrat';ctx.textAlign='center';
+let pts=[];ctx.fillText('NAYELI',cv.width/2,205);
+let data=ctx.getImageData(0,0,cv.width,cv.height).data;ctx.clearRect(0,0,cv.width,cv.height);
+for(let i=0;i<130;i++){ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(Math.random()*cv.width,Math.random()*cv.height,1.4,0,7);ctx.fill()}
+for(let y=0;y<cv.height;y+=7)for(let x=0;x<cv.width;x+=7)if(data[(y*cv.width+x)*4+3]>120)pts.push([x,y]);
+pts.forEach((p,i)=>setTimeout(()=>{ctx.fillStyle='#ffe9a8';ctx.shadowBlur=16;ctx.shadowColor='gold';
+ctx.beginPath();ctx.arc(p[0],p[1],2.6,0,7);ctx.fill()},i*7))}
+setTimeout(drawConstel,600);
+// Regalos
+const prizes=['🍫 Ganaste chocolates... y un abrazo','💖 ¡PREMIO GRANDE! Ganaste mi corazón','🌹 Ganaste flores y una salida conmigo'];
+function chooseGift(i,e){giftMsg.textContent=prizes[i];burst(e.clientX,e.clientY);if(i===1)fireworks()}
+// Carta
+let typedDone=false;
+function openLetter(e){letter.style.display='block';burst(e.clientX,e.clientY);if(typedDone)return;typedDone=true;
+const text=`Nayeli:\n\nEn esta Navidad quiero desearte lo más bonito del mundo. Que tu corazón siempre esté tranquilo, que tu sonrisa nunca se apague y que la vida te regale todo lo bueno que tú das.\n\nGracias por ser tú, por tu forma de ser y por hacer especial hasta el día más normal.\n\nFeliz Navidad, hermosa. Te quiero muchísimo. 🎄♥`;
+let i=0,int=setInterval(()=>{typed.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(int)},28)}
+// Efectos
+function burst(x,y){const icons=['♥','✨','⭐','❄️','💖','🎁','🎄'];
+for(let i=0;i<60;i++){let s=document.createElement('div');s.className='particle';s.textContent=icons[i%icons.length];
+s.style.left=x+'px';s.style.top=y+'px';s.style.fontSize=(17+Math.random()*24)+'px';
+s.style.setProperty('--x',(Math.random()-.5)*720+'px');s.style.setProperty('--y',(Math.random()-.75)*720+'px');
+document.body.appendChild(s);setTimeout(()=>s.remove(),2100)}}
+function burstCenter(){burst(innerWidth/2,innerHeight/2)}
+function heartRain(){for(let i=0;i<45;i++)setTimeout(()=>burst(Math.random()*innerWidth,-20),i*70)}
+function fireworks(){for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*innerWidth,120+Math.random()*innerHeight*.55),i*260)}
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(Math.random()>.6)return;
+let s=document.createElement('div');s.className='trail';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+document.body.appendChild(s);setTimeout(()=>s.remove(),950)});
+// Nieve interactiva + fugaces
+const c=$('fx'),x=c.getContext('2d');let flakes=[],meteors=[],mouse={x:-999,y:-999};
+function resize(){c.width=innerWidth;c.height=innerHeight}resize();addEventListener('resize',resize);
+for(let i=0;i<240;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3.2+.6,s:Math.random()*1.7+.35,o:Math.random()});
+setInterval(()=>meteors.push({x:Math.random()*innerWidth,y:-20,vx:-7-Math.random()*5,vy:6+Math.random()*4}),3600);
+(function draw(){x.clearRect(0,0,c.width,c.height);
+flakes.forEach(f=>{let dx=f.x-mouse.x,dy=f.y-mouse.y,d=Math.hypot(dx,dy);
+if(d<95){f.x+=dx/d*3;f.y+=dy/d*3}
+x.globalAlpha=.3+f.o*.7;x.fillStyle='#fff';x.shadowBlur=8;x.shadowColor='#fff';
+x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y*.018)*.7;
+if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}});
+x.shadowColor='gold';x.strokeStyle='#ffe9a8';x.lineWidth=2.5;meteors=meteors.filter(m=>m.y<c.height+80);
+meteors.forEach(m=>{x.globalAlpha=.95;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(m.x-m.vx*11,m.y-m.vy*11);x.stroke();m.x+=m.vx;m.y+=m.vy});
+requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
