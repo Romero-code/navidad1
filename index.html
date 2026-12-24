@@ -8,7 +8,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#040d08;color:#fff;font-family:Montserrat,sans-serif;overflow-x:hidden}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{background:#040d08;color:#fff;font-family:Montserrat,sans-serif}
 #fx{position:fixed;inset:0;z-index:60;pointer-events:none}
 .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;filter:blur(55px);
 background:linear-gradient(115deg,transparent 20%,#00ffa3 38%,#00cfff 50%,#ff4d8d 62%,transparent 80%);animation:aurora 9s ease-in-out infinite alternate}
@@ -39,7 +40,7 @@ background:linear-gradient(135deg,#8f0022,#ff416c,#ff8a00);background-size:200%;
 background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .door span{font-size:11px;letter-spacing:2px;margin-top:6px}
 .door.open{background:#fff8e7;color:#b3002d;transform:rotateY(360deg) scale(1.05);font-size:17px;padding:12px;line-height:1.45}
-.carouselWrap{width:100%;height:390px;perspective:1200px;margin-top:25px}
+.carouselWrap{width:100%;height:390px;perspective:1200px;margin-top:25px;overflow:hidden}
 .carousel{width:210px;height:280px;margin:auto;position:relative;transform-style:preserve-3d;animation:spin3d 26s linear infinite}
 .carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:3px solid #ffe1a0;cursor:pointer;transform:rotateY(calc(var(--i)*36deg)) translateZ(360px)}
 @keyframes spin3d{to{transform:rotateY(-360deg)}}
@@ -88,7 +89,7 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <body>
 <div class="aurora"></div><canvas id="fx"></canvas>
 <audio id="music" src="navidad1.mp3" loop></audio>
-<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+<button type="button" id="musicBtn" onclick="toggleMusic();return false;">🎵</button>
 
 <section id="intro">
 <div class="lights" id="lights"></div><div class="santa">🦌🦌🛷🎅🏻</div>
@@ -96,26 +97,26 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <div class="gift" onclick="enter(event)">🎁</div>
 <p>Toca el regalo... música, nieve, sorpresas escondidas y todo para ti.</p>
 <div class="count" id="count"></div>
-<button class="btn" onclick="enter(event)">ABRIR LA MAGIA ✦</button>
+<button type="button" class="btn" onclick="enter(event);return false;">ABRIR LA MAGIA ✦</button>
 </section>
 
 <section id="hero">
 <div class="small">FELIZ NAVIDAD</div><h2>Mi Nayeli hermosa</h2>
 <img class="heroImg" src="imagen1.jpg" onclick="view(this.src)">
 <p>Eres como las lucecitas de Navidad: llegas y todo se ve más bonito.</p>
-<button class="btn" onclick="burstCenter();go('adventSec')">ABRIR CAJITAS 🎁</button>
+<button type="button" class="btn" onclick="go('adventSec');return false;">ABRIR CAJITAS 🎁</button>
 </section>
 
 <section id="adventSec">
 <h2>Calendario para ti</h2><p>Toca cada cajita, Nayeli. Todas esconden algo.</p>
 <div class="advent" id="advent"></div>
-<button class="btn" onclick="go('carouselSec')">SEGUIR ✨</button>
+<button type="button" class="btn" onclick="go('carouselSec');return false;">SEGUIR ✨</button>
 </section>
 
 <section id="carouselSec">
 <h2>Tus fotitos girando</h2>
 <div class="carouselWrap"><div class="carousel" id="carousel"></div></div>
-<button class="btn" onclick="go('treeSec')">TU ÁRBOL 🎄</button>
+<button type="button" class="btn" onclick="go('treeSec');return false;">TU ÁRBOL 🎄</button>
 </section>
 
 <section id="treeSec">
@@ -130,7 +131,7 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <img class="orn" src="imagen6.jpg" style="top:448px;left:43%" onclick="view(this.src)">
 <img class="orn" src="imagen7.jpg" style="top:425px;right:11%" onclick="view(this.src)">
 </div>
-<button class="btn" onclick="fireworks();go('scratchSec')">RASPA TU SORPRESA 🪙</button>
+<button type="button" class="btn" onclick="fireworks();go('scratchSec');return false;">RASPA TU SORPRESA 🪙</button>
 </section>
 
 <section id="scratchSec">
@@ -139,22 +140,22 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <div class="scratchPrize"><img src="imagen10.jpg"><div>Mi premio eres tú ♥</div></div>
 <canvas id="scratch"></canvas>
 </div>
-<button class="btn" onclick="go('candleSec')">PEDIR UN DESEO 🕯️</button>
+<button type="button" class="btn" onclick="go('candleSec');return false;">PEDIR UN DESEO 🕯️</button>
 </section>
 
 <section id="candleSec">
 <h2>Pide un deseo</h2><p>Cierra tus ojitos, pide algo bonito y mantén presionado el botón para soplar la velita.</p>
 <div class="candle" id="candle">🕯️</div>
 <div id="wishMsg"></div>
-<button class="btn" id="blowBtn">MANTÉN PARA SOPLAR 💨</button>
-<button class="btn" onclick="go('constelSec')">VER TU NOMBRE EN EL CIELO ⭐</button>
+<button type="button" class="btn" id="blowBtn">MANTÉN PARA SOPLAR 💨</button>
+<button type="button" class="btn" onclick="go('constelSec');return false;">VER TU NOMBRE EN EL CIELO ⭐</button>
 </section>
 
 <section id="constelSec" style="background:radial-gradient(circle,#101a3a,#02040d 75%)">
 <h2>Tu constelación</h2><p>Hasta las estrellas quisieron escribir tu nombre.</p>
 <canvas id="constel"></canvas>
-<button class="btn" onclick="drawConstel();fireworks()">ENCENDER ESTRELLAS ✨</button>
-<button class="btn" onclick="go('giftSec')">ELEGIR UN REGALO 🎁</button>
+<button type="button" class="btn" onclick="drawConstel();fireworks();return false;">ENCENDER ESTRELLAS ✨</button>
+<button type="button" class="btn" onclick="go('giftSec');return false;">ELEGIR UN REGALO 🎁</button>
 </section>
 
 <section id="giftSec">
@@ -164,7 +165,7 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <span class="gift3" onclick="chooseGift(1,event)">🎁</span>
 <span class="gift3" onclick="chooseGift(2,event)">🎁</span>
 </div><div id="giftMsg"></div>
-<button class="btn" onclick="go('gallerySec')">RECUERDITOS 📸</button>
+<button type="button" class="btn" onclick="go('gallerySec');return false;">RECUERDITOS 📸</button>
 </section>
 
 <section id="gallerySec">
@@ -175,21 +176,21 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 <div class="polaroid" style="--r:-2deg" onclick="view('imagen10.jpg')"><img src="imagen10.jpg"><span>contigo</span></div>
 <div class="polaroid" style="--r:4deg" onclick="view('imagen1.jpg')"><img src="imagen1.jpg"><span>Nayeli ♥</span></div>
 </div>
-<button class="btn" onclick="heartRain();go('letterSec')">TU CARTA 💌</button>
+<button type="button" class="btn" onclick="heartRain();go('letterSec');return false;">TU CARTA 💌</button>
 </section>
 
 <section id="letterSec">
 <h2>Una carta para ti</h2><p>Toca el sobre, se escribe solita.</p>
 <div class="envelope" onclick="openLetter(event)">💌</div>
 <div class="letter" id="letter"><h3>Feliz Navidad, Nayeli</h3><div id="typed"></div></div>
-<button class="btn" onclick="go('finalSec')">ÚLTIMA SORPRESA 🎆</button>
+<button type="button" class="btn" onclick="go('finalSec');return false;">ÚLTIMA SORPRESA 🎆</button>
 </section>
 
 <section class="final" id="finalSec">
 <div style="font-size:84px">🎅🏻🎄✨</div>
 <h2>Feliz Navidad<br>Nayeli</h2>
 <p>Que nunca te falte amor, salud, risas... y detallitos así.</p>
-<button class="btn" onclick="fireworks();heartRain()">EXPLOTAR TODO 🎆♥</button>
+<button type="button" class="btn" onclick="fireworks();heartRain();return false;">EXPLOTAR TODO 🎆♥</button>
 </section>
 
 <div id="viewer" onclick="this.style.display='none'"><img id="viewImg"><p style="margin-top:14px;letter-spacing:3px;font-size:11px">TOCA PARA CERRAR</p></div>
@@ -198,7 +199,12 @@ background:linear-gradient(145deg,#8f0022,#14532d);font-size:42px;transition:.45
 const $=id=>document.getElementById(id);let playing=false;
 function enter(e){if(!playing){music.play().catch(()=>{});playing=true;musicBtn.textContent='⏸️'}burst(e.clientX,e.clientY);fireworks();go('hero')}
 function toggleMusic(){playing?music.pause():music.play();playing=!playing;musicBtn.textContent=playing?'⏸️':'🎵'}
-function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function go(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const y=el.getBoundingClientRect().top+window.pageYOffset;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
 function view(src){viewImg.src=src;viewer.style.display='flex'}
 
 // Cuenta regresiva para Navidad
